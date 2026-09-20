@@ -8508,5 +8508,84 @@
       "emergent": 2
     },
     "notes": "Tests CLEAN: 778/0/10. 0 errors, 45 warnings. Seed 137 total starvation food=0 (8th occurrence). Seed 42 60th+ stuck at pop=4, wood=43 surplus. Seeds 137/777 convergent (pop=11/13, diff=2). 5th consecutive zero-event run. Score 2.60/5.0 (4th consecutive)."
+  },
+  {
+    "date": "2026-09-20",
+    "seeds": {
+      "42": {
+        "population": 4,
+        "food": 12,
+        "food_per_cap": 3.0,
+        "wood": 43,
+        "buildings": 5,
+        "water_pct": 30.7,
+        "biomes": 13,
+        "rabbits": 0,
+        "survived": true,
+        "slope_flat_pct": 98.4,
+        "desert_pct": 32.0,
+        "forest_pct": 0.3,
+        "events_fired": 0,
+        "housing_growth_potential": 0,
+        "wood_skill": 0.5487951708942683,
+        "grain": 4,
+        "planks": 0,
+        "bread": 0,
+        "seek_pct": 75.0,
+        "build_sites": 2
+      },
+      "137": {
+        "population": 11,
+        "food": 16,
+        "food_per_cap": 1.45,
+        "wood": 4,
+        "buildings": 10,
+        "water_pct": 17.9,
+        "biomes": 14,
+        "rabbits": 0,
+        "survived": true,
+        "slope_flat_pct": 98.69,
+        "desert_pct": 48.7,
+        "forest_pct": 0.1,
+        "events_fired": 0,
+        "housing_growth_potential": 9,
+        "wood_skill": 0.5487951708942683,
+        "grain": 0,
+        "planks": 0,
+        "bread": 0,
+        "seek_pct": 72.7,
+        "build_sites": 3
+      },
+      "777": {
+        "population": 11,
+        "food": 13,
+        "food_per_cap": 1.18,
+        "wood": 5,
+        "buildings": 10,
+        "water_pct": 37.9,
+        "biomes": 15,
+        "rabbits": 0,
+        "survived": true,
+        "slope_flat_pct": 98.57,
+        "desert_pct": 0.1,
+        "forest_pct": 0.7,
+        "events_fired": 0,
+        "housing_growth_potential": 5,
+        "wood_skill": 0.5487951708942683,
+        "grain": 10,
+        "planks": 0,
+        "bread": 0,
+        "seek_pct": 72.7,
+        "build_sites": 4
+      }
+    },
+    "rubric_avg": 2.4,
+    "rubric": {
+      "terrain": 2,
+      "settlement": 2,
+      "simulation": 5,
+      "emergent": 1
+    },
+    "notes": "Tests CLEAN: 778/0/10. 0 errors, 44 warnings. Score 2.40/5.0 (down from 2.60: all 3 rabbits extinct, events=0 all seeds, 137/777 convergent pop=11/11). Seed 42: 61st+ stuck at pop=4, food=12, wood=43. Seed 137 food recovered 0->16. Seed 777 pop dropped 13->11 (rand::rng()). All 3 baselines PASS."
   }
 ]
