@@ -19,7 +19,7 @@
         "Seed 137 Desert=48.7% confirmed stable 3rd consecutive health check (2026-09-17/18/19): long-run trend stable at ~49% Desert dominant. Forest=0.1% persists. Updated 2026-09-19.",
         "Seed 137 Desert=49.4% confirmed stable 4th consecutive health check (2026-09-18 through 2026-09-21): long-run trend stable at ~49% Desert dominant. Updated 2026-09-21."
       ],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "analytical_erosion": {
       "status": "ok",
@@ -31,7 +31,7 @@
       "known_issues": [
         "src/analytical_erosion.rs not documented in docs/ARCHITECTURE.md \u2014 omitted from file map (check #38 added 2026-05-08)"
       ],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "pipe_water": {
       "status": "ok",
@@ -43,7 +43,7 @@
       "known_issues": [
         "Research prototype \u2014 volume conservation not extensively tested"
       ],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "simulation_water": {
       "status": "needs_cleanup",
@@ -56,7 +56,7 @@
         "THREE water systems exist (WaterMap, PipeWater, Terrain::Water) \u2014 should be ONE (PipeWater)",
         "0D refactor (Stages 1-4) introduced WorldState.water (PipeWater) and unified rendering, but WaterMap still coexists in Game struct (game/mod.rs:396, 431). Cleanup not yet complete."
       ],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "simulation_moisture": {
       "status": "needs_work",
@@ -71,7 +71,7 @@
         "moisture.rs is 1867 lines \u2014 largest simulation module, candidate for split",
         "9 of 18 tests are #[ignore] diagnostic tests \u2014 only 9 are regular passing tests"
       ],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "simulation_vegetation": {
       "status": "ok",
@@ -81,7 +81,7 @@
       ],
       "test_count": 6,
       "known_issues": [],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "simulation_day_night": {
       "status": "ok",
@@ -91,7 +91,7 @@
       ],
       "test_count": 21,
       "known_issues": [],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "simulation_wind": {
       "status": "ok",
@@ -101,7 +101,7 @@
       ],
       "test_count": 22,
       "known_issues": [],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "simulation_scent": {
       "status": "ok",
@@ -111,7 +111,7 @@
       ],
       "test_count": 11,
       "known_issues": [],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "simulation_traffic": {
       "status": "ok",
@@ -121,7 +121,7 @@
       ],
       "test_count": 14,
       "known_issues": [],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "simulation_soil_fertility": {
       "status": "ok",
@@ -131,7 +131,7 @@
       ],
       "test_count": 6,
       "known_issues": [],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "simulation_maps": {
       "status": "ok",
@@ -143,7 +143,7 @@
       "known_issues": [
         "ExplorationMap reveals 100% of map trivially by tick 6000: initial reveal radius=15 (game/mod.rs:1369) + villager sight_range=22 covers a 70x25 map in ~200 ticks. Fog-of-war not functioning as a meaningful game mechanic \u2014 exploration_pct=100.0 in all evaluation seeds."
       ],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "ecs_core": {
       "status": "ok",
@@ -301,9 +301,10 @@
         "Seed 42: 55th consecutive stuck diagnostic run at pop=4, food=12, wood=43, housing_growth_potential=0 as of 2026-09-18. Auto-build never places second Hut in this RNG state. rand::rng() in game/build.rs is the root cause.",
         "Seed 137 food=0 (8th total starvation event) confirmed 2026-09-19 diagnostics run (prior: 2026-05-16, 2026-05-21, 2026-05-28, 2026-06-11, 2026-06-13, 2026-07-16). Seed 42 60th+ consecutive stuck diagnostic run at pop=4, food=12, wood=43, housing_growth_potential=0. Seed 777 pop=13 (up from 12 on 2026-09-16). validate_features.sh: 0 errors, 45 warnings. Score 2.60/5.0 (4th consecutive).",
         "All 3 evaluation seeds rabbits=0 simultaneously on 2026-09-20 (seed 42=0, 137=0, 777=0). First all-3-extinct since 2026-06-15. Non-deterministic; 777 had 3 rabbits on 2026-09-19. Seed 777 pop dropped 13->11 (rand::rng() in game/build.rs placed 4 Huts today vs more yesterday). Score dropped to 2.40/5.0 from 2.60/5.0 as emergent score fell 2->1 with all events_fired=0 and 137/777 convergent at pop=11/11.",
-        "Seed 42 first pop=6 in diagnostics run as of 2026-09-21 (rand::rng() placed 2 Huts; baselines run sequential same binary showed pop=4 confirming RNG state differs between invocations). Not a stable improvement. Seed 777 WolfSurge fired 2026-09-21 (first event in 17 consecutive diagnostic-run days; threat_score=23.85, wolves=2, rabbits=8). All 3 seeds non-zero rabbits today (3/3/8) vs 0/0/0 on 2026-09-20 \u2014 single-day recovery. Score improved 2.40\u21922.60 (Emergent Behavior 1\u21922)."
+        "Seed 42 first pop=6 in diagnostics run as of 2026-09-21 (rand::rng() placed 2 Huts; baselines run sequential same binary showed pop=4 confirming RNG state differs between invocations). Not a stable improvement. Seed 777 WolfSurge fired 2026-09-21 (first event in 17 consecutive diagnostic-run days; threat_score=23.85, wolves=2, rabbits=8). All 3 seeds non-zero rabbits today (3/3/8) vs 0/0/0 on 2026-09-20 \u2014 single-day recovery. Score improved 2.40\u21922.60 (Emergent Behavior 1\u21922).",
+        "2026-09-22 (tick 3000): Seed 42 pop=6 diagnostics vs pop=4 report-card (delta=2) \u2014 rand::rng() placed 2 Huts in diag run (cap=8) vs 1 Hut in rc run (cap=4). Seed 137 pop=10 diagnostics vs pop=7 report-card (delta=3). Seed 777 pop=10 diagnostics vs pop=11 report-card (delta=1). All 3 seeds events_fired=0 (18th+ consecutive zero-event run since 2026-09-05 reset). Food crisis: seed 137 food=1 (near-starvation, fpc=0.1), seed 777 food=4 (fpc=0.4), seed 42 food=2 (fpc=0.33). Seek_pct: seed42=67% (Farming:1, Hauling:1, Seek:4), seed137=80% (Farming:2, Seek:8), seed777=80% (Farming:2, Seek:8). Wood_skill=0.74 all seeds (pure decay at tick 3000; Forest<1% means woodcutting_ticks=0). Rabbits: seed42=0, seed137=2, seed777=0. Baselines: 3/3 PASS (seed42=pop4, seed137=pop11, seed777=pop11). Tests: 778/0/10 CLEAN. Score: 2.40/5.0 (Terrain:2, Settlement:2, Simulation:5, Emergent:1 \u2014 events=0 all seeds, seeds 137/777 pop-convergent at 10/10)."
       ],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "ecs_spatial": {
       "status": "ok",
@@ -313,7 +314,7 @@
       ],
       "test_count": 17,
       "known_issues": [],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "ecs_groups": {
       "status": "ok",
@@ -323,7 +324,7 @@
       ],
       "test_count": 32,
       "known_issues": [],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "pathfinding": {
       "status": "ok",
@@ -335,7 +336,7 @@
       ],
       "test_count": 40,
       "known_issues": [],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "game_loop": {
       "status": "needs_refactor",
@@ -361,7 +362,7 @@
         "mining_sparkle_particles_spawn (tests.rs:2885) is a NEW flaky test first observed failing 2026-06-05 \u2014 fails when stone-mining villager does not produce white-blue sparkle particles within 50 ticks. Root cause: same as construction_dust_particles_spawn and build_site_gets_completed_in_game \u2014 particle spawning is probabilistic via rand::rng(); villager may transition out of Gathering{Stone} state before sparkle fires. Should be #[ignore]d until seeded per-entity RNG is used. Today: all 3 known-flaky tests failed simultaneously (775 passed, 3 failed, 10 ignored).",
         "game/build.rs is 2306 lines as of 2026-09-15 \u2014 exceeds 2000-line split threshold (not in ARCHITECTURE.md or game_loop files list). Contains rand::rng() auto-build scoring at line 631 \u2014 root cause of non-deterministic Hut placement (the #1 blocker for reliable evaluation metrics). Should be added to game_loop.files list and split: auto-build scoring logic into build/scoring.rs and placement logic into build/placement.rs."
       ],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "building_system": {
       "status": "ok",
@@ -388,7 +389,7 @@
         "Seed 777 Workshop:2 with wood=4 persists 2026-08-05: grain=28, planks=3 (down from 6 \u2014 rand::rng() unfavorable Workshop scheduling; 5 short of Bakery threshold >=8), bread=0. Seed 137: food=7, fpc=0.64 (Critical, recovering from 5th total starvation on 2026-08-03), seek_pct=81.8% (check #60 fires). Seed 42: 79th consecutive stuck diagnostic run, no second Hut placed despite wood=43.",
         "Seed 777 Bakery grain threshold met 2026-08-06: grain=32 (exceeds >30 requirement for first time this session); planks=6 (2 short of >=8 Bakery minimum); wood=4 (near-exhausted, blocks Workshop from closing the plank gap). Bakery chain at grain dead-end: grain ready, planks insufficient, wood exhausted by Forest<1% biome constraint (check #42). Without biome fix, Bakery cannot be built in any evaluation run."
       ],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "events": {
       "status": "needs_work",
@@ -471,9 +472,10 @@
         "16th consecutive zero-event diagnostic run 2026-08-28 (tick 3000): all 3 seeds events_fired=0. threat_scores: seed42=11.53 (wolves=0), seed137=21.1 (wolves=0), seed777=25.65 (wolves=0). tick_config modifier chain remains broken (check #33): drought/harvest modifiers built in game/mod.rs:2135-2148 but step_water_cycle() signature is (bool, f64) and never receives them. Drought structurally impossible in eval window (check #27). WolfSurge from 2026-08-20 (seed 42) not reproduced for 7th consecutive day. Zero-event streak now at 6 consecutive entries (below 15-entry escalation threshold, check #66 does not fire). Note: streak counter reset at 2026-08-20 WolfSurge (seed 42); entry count since 2026-08-22 = 6.",
         "7th consecutive zero-event diagnostic run 2026-08-30 (tick 6000): all 3 seeds events_fired=0. threat_scores: seed42=10.68 (wolves=0), seed137=23.88 (wolves=0), seed777=25.98 (wolves=0). tick_config modifier chain remains broken (check #33): drought/harvest modifiers built in game/mod.rs:2135-2148 but step_water_cycle() signature is (bool, f64) and never receives them. Drought structurally impossible in eval window (check #27). WolfSurge from 2026-08-29 (seed 42) not reproduced. Zero-event streak at 7 consecutive entries since 2026-08-22 WolfSurge (seed 42) \u2014 below 15-entry escalation threshold, check #66 does not fire.",
         "2026-08-31 (tick 6000): Seed 777 WolfSurge ACTIVE (events=[WolfSurge], threat_score=27.14, wolves=2, rabbits=6) \u2014 breaks 7-day zero-event diagnostic streak (2026-08-22 through 2026-08-30). Seeds 42 (threat_score=10.68, wolves=0, events=0) and 137 (threat_score=23.81, wolves=0, events=0) had 0 events. WolfSurge fires via threat-based code path independent of broken tick_config chain (check #33). tick_config drought/harvest modifier chain remains broken: step_water_cycle() signature is (bool, f64), modifiers silently discarded (game/mod.rs:2135-2148). Drought structurally impossible in eval window (check #27). Non-reproducible: next diagnostics run of seed 777 may show 0 events depending on rand::rng() state. Zero-event streak resets to 0 for seed 777; seeds 42/137 remain at 8th consecutive zero-event entry.",
-        "Zero-event streak reached 14 consecutive diagnostic days (2026-09-05 through 2026-09-18). Check #36 escalation threshold is 15 entries \u2014 will fire 2026-09-19 if events_fired=0 continues. tick_config chain broken (check #33); drought/WolfSurge cannot fire."
+        "Zero-event streak reached 14 consecutive diagnostic days (2026-09-05 through 2026-09-18). Check #36 escalation threshold is 15 entries \u2014 will fire 2026-09-19 if events_fired=0 continues. tick_config chain broken (check #33); drought/WolfSurge cannot fire.",
+        "18th+ consecutive zero-event diagnostic run 2026-09-22 (since 2026-09-05 reset after seed 777 WolfSurge 2026-08-31): all 3 seeds events_fired=0. threat_scores: seed42=11.53 (wolves=0), seed137=21.1 (wolves=0), seed777=25.25 (wolves=0). tick_config modifier chain remains broken (check #33): drought/harvest modifiers built in game/mod.rs:2135-2148 but step_water_cycle() signature is (bool, f64) and never receives them. Drought structurally impossible in eval window (check #27). check #66 (extended zero-event streak escalation) fires (16+ consecutive entries in harness). Score dropped 2.60\u21922.40 from 2026-09-21 as WolfSurge from that day was non-reproducible today."
       ],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "chokepoint": {
       "status": "ok",
@@ -483,7 +485,7 @@
       ],
       "test_count": 10,
       "known_issues": [],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "rendering": {
       "status": "ok",
@@ -500,7 +502,7 @@
         "features.json test_count was 62; actual count is 61 (all in render/mod.rs)",
         "render/mod.rs is still 1300 lines after split; render/shared.rs is 865 lines"
       ],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "save_load": {
       "status": "needs_tests",
@@ -513,7 +515,7 @@
       "known_issues": [
         "No dedicated unit tests \u2014 only implicit coverage via integration tests"
       ],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "scripting": {
       "status": "stub",
@@ -526,7 +528,7 @@
         "Not fully implemented or tested",
         "src/scripting/mod.rs not documented in docs/ARCHITECTURE.md \u2014 directory not in file map (check #38 added 2026-05-08)"
       ],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "hydrology": {
       "status": "ok",
@@ -539,7 +541,7 @@
         "Not referenced in ARCHITECTURE.md file map",
         "Integration with terrain_pipeline unclear \u2014 standalone research module"
       ],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     },
     "world_state": {
       "status": "needs_work",
@@ -554,7 +556,7 @@
         "No unit tests \u2014 all coverage is indirect through integration tests",
         "State-driven architecture design doc (docs/design/cross_cutting/state_driven_architecture.md) describes the intent but implementation is not complete"
       ],
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-09-22"
     }
   },
   "status_legend": {
